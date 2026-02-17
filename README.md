@@ -60,11 +60,29 @@ Vanta features a "Cyber-Dark" aesthetic designed to WOW:
    ```bash
    git clone https://github.com/yourusername/vanta.git
    ```
-2. **Configure API Keys**:
-   - Rename `config/api_keys.example.php` (if applicable) or edit `config/api_keys.php`.
-   - Add your Groq, Tavily, and other API keys.
+2. **Configure App**:
+   - Copy `config/api_keys.example.php` to `config/api_keys.php` and add your keys.
+   - Copy `config/credentials.example.php` to `config/credentials.php` and add authorized users.
+
 3. **Deploy**:
    - Vanta runs on any standard PHP 8.x environment with `php-curl` enabled.
+
+---
+
+## 🔑 Authentication & Users
+
+Vanta includes a built-in session-based authentication system. To manage users:
+
+- Edit the `users` array in `config/credentials.php` to add your own usernames and passwords:
+  ```php
+  return [
+      'users' => [
+          'YourName' => 'YourSecretPassword',
+          'TeamMember' => 'AnotherPassword'
+      ]
+  ];
+  ```
+- Direct access to the `config/` directory is protected by `.htaccess`.
 
 ---
 
