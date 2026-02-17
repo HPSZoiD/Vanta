@@ -90,8 +90,8 @@ Vanta includes a built-in session-based authentication system. To manage users:
 
 Vanta is a product of **HPS Labs**. AI outputs may be incorrect. Always verify critical information.
 
-**Founder**: [Harmanpreet Singh](https://github.com/Harmanpreet-Singh)
-**Provider**: [HPS Labs](https://hpslabs.com)
+**Founder**: [Harmanpreet Singh](https://instagram.com/harmn.ps)
+**Provider**: HPS Labs
 
 ---
 <p align="center">Made with ❤️ by HPS Labs</p>
