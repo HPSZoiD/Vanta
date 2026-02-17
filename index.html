@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Vanta - Intelligent AI assistant for conversation, code, reasoning, and documents. One interface.">
+    <title>Vanta - AI Assistant</title>
+    <link rel="stylesheet" href="landing_style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.fog.min.js"></script>
+</head>
+
+<body>
+    <!-- Noise Overlay for Texture -->
+    <div class="noise-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" data-cursor></div>
+    <div class="cursor-outline" data-cursor></div>
+
+    <!-- Hero Center Animation (Logo Entrance) -->
+    <div class="hero-center" data-animate-logo>
+        <h1 class="hero-logo-center">VANTA</h1>
+    </div>
+
+    <!-- Main Content (Initially Hidden) -->
+    <div class="main-content">
+
+        <!-- Navigation -->
+        <nav class="nav" aria-label="Main navigation">
+            <div class="nav-container">
+                <a href="#" class="nav-logo" aria-label="Vanta Home">
+                    <span class="logo-text" data-text-reveal>VANTA</span>
+                </a>
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="hamburger"></span>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="#capabilities" class="nav-link" data-hover-text>Capabilities</a></li>
+                    <li><a href="#specifications" class="nav-link" data-hover-text>Specifications</a></li>
+                    <li><a href="#faq" class="nav-link" data-hover-text>FAQ</a></li>
+                    <li><a href="login.php" class="btn btn-login magnetic" aria-label="Login to Vanta">
+                            <span class="btn-text">Login</span>
+                        </a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Noise Overlay -->
+        <div class="noise-overlay"></div>
+
+        <!-- Hero Section -->
+        <section class="hero" id="hero" data-scroll-phase="mystery">
+            <div class="hero-bg" id="vanta-bg"></div>
+
+            <!-- Animated Background Elements -->
+            <div class="hero-orb hero-orb-1" data-parallax></div>
+            <div class="hero-orb hero-orb-2" data-parallax></div>
+            <div class="hero-orb hero-orb-3" data-parallax></div>
+
+            <!-- Grid Overlay -->
+            <div class="grid-overlay" data-scroll-speed="0.5"></div>
+
+            <div class="hero-content">
+                <!-- Main Hero Logo -->
+                <h1 class="hero-main-logo">VANTA</h1>
+
+                <!-- Subtitle -->
+                <p class="hero-subtitle">
+                    <span class="subtitle-line">Conversation. Code. Reasoning. Documents.</span>
+                    <span class="subtitle-highlight">One interface.</span>
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="hero-cta">
+                    <a href="login.php" class="btn btn-primary magnetic">Login</a>
+                    <a href="#capabilities" class="btn btn-secondary magnetic">View Capabilities</a>
+                </div>
+
+                <!-- Taglines -->
+                <div class="hero-taglines">
+                    <span class="tagline">Replace scattered tools</span>
+                    <span class="tagline-separator">•</span>
+                    <span class="tagline">Think faster</span>
+                    <span class="tagline-separator">•</span>
+                    <span class="tagline">Stay focused</span>
+                </div>
+
+                <!-- Whisper -->
+                <div class="hero-whisper">designed to think. built to act.</div>
+            </div>
+
+            <!-- Animated Scroll Indicator -->
+            <div class="scroll-indicator" data-scroll-indicator>
+                <div class="scroll-line-wrapper">
+                    <div class="scroll-line"></div>
+                </div>
+                <span class="scroll-text">Scroll</span>
+            </div>
+
+            <!-- Scroll Progress -->
+            <div class="scroll-progress" data-scroll-progress></div>
+        </section>
+
+        <!-- Scroll-Linked Storytelling Section -->
+        <section class="scrollytelling" id="scrollytelling" data-scroll-phase="reveal">
+            <div class="scrolly-container">
+                <!-- Sticky Stage -->
+                <div class="scrolly-stage">
+                    <!-- Visual Stage - Right Side -->
+                    <div class="scrolly-visual">
+                        <!-- Scene 1: Conversation -->
+                        <div class="story-visual story-conversation active" data-scene="conversation">
+                            <div class="chat-bubbles">
+                                <div class="chat-bubble bubble-1">
+                                    <span class="bubble-text">Can you help me?</span>
+                                </div>
+                                <div class="chat-bubble bubble-2">
+                                    <span class="bubble-text">Of course! What do you need?</span>
+                                </div>
+                                <div class="chat-bubble bubble-3">
+                                    <span class="bubble-text">I need to analyze this data</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scene 2: Code -->
+                        <div class="story-visual story-code" data-scene="code">
+                            <div class="code-terminal">
+                                <div class="terminal-header">
+                                    <span class="terminal-dot"></span>
+                                    <span class="terminal-dot"></span>
+                                    <span class="terminal-dot"></span>
+                                    <span class="terminal-title">main.py</span>
+                                </div>
+                                <div class="terminal-content">
+                                    <div class="code-line"><span class="code-keyword">def</span> <span
+                                            class="code-function">analyze_data</span>(data):</div>
+                                    <div class="code-line code-indent-1"><span class="code-comment"># Process input
+                                            data</span></div>
+                                    <div class="code-line code-indent-1">result = <span
+                                            class="code-function">process</span>(data)</div>
+                                    <div class="code-line code-indent-1"><span class="code-keyword">return</span>
+                                        optimize(result)</div>
+                                    <div class="code-line"><span class="code-cursor">|</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scene 3: Reasoning -->
+                        <div class="story-visual story-reasoning" data-scene="reasoning">
+                            <div class="reasoning-graph">
+                                <svg class="graph-svg" viewBox="0 0 400 300">
+                                    <!-- Connecting lines -->
+                                    <line class="graph-line line-1" x1="100" y1="150" x2="200" y2="100" />
+                                    <line class="graph-line line-2" x1="200" y1="100" x2="300" y2="150" />
+                                    <line class="graph-line line-3" x1="100" y1="150" x2="200" y2="200" />
+                                    <line class="graph-line line-4" x1="200" y1="200" x2="300" y2="150" />
+                                    <line class="graph-line line-5" x1="200" y1="100" x2="200" y2="200" />
+
+                                    <!-- Nodes -->
+                                    <circle class="graph-node node-1" cx="100" cy="150" r="20" />
+                                    <circle class="graph-node node-2" cx="200" cy="100" r="25" />
+                                    <circle class="graph-node node-3" cx="300" cy="150" r="20" />
+                                    <circle class="graph-node node-4" cx="200" cy="200" r="20" />
+
+                                    <!-- Pulse effects -->
+                                    <circle class="graph-pulse pulse-1" cx="100" cy="150" r="30" />
+                                    <circle class="graph-pulse pulse-2" cx="200" cy="100" r="35" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Scene 4: Documents -->
+                        <div class="story-visual story-documents" data-scene="documents">
+                            <div class="document-preview">
+                                <div class="doc-header">
+                                    <div class="doc-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                            <polyline points="14,2 14,8 20,8" />
+                                        </svg>
+                                    </div>
+                                    <span class="doc-title">analysis_report.pdf</span>
+                                </div>
+                                <div class="doc-content">
+                                    <div class="doc-line"></div>
+                                    <div class="doc-line"></div>
+                                    <div class="doc-line doc-short"></div>
+                                </div>
+                                <div class="doc-stamp">
+                                    <span class="stamp-text">VERIFIED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Narrative Text - Left Side -->
+                    <div class="scrolly-narrative">
+                        <div class="narrative-block" data-scene="conversation">
+                            <span class="narrative-number">01</span>
+                            <h3 class="narrative-title">It starts with conversation</h3>
+                            <p class="narrative-desc">Natural dialogue that understands context, intent, and nuance.
+                                Vanta listens and responds like a thoughtful partner.</p>
+                        </div>
+                        <div class="narrative-block" data-scene="code">
+                            <span class="narrative-number">02</span>
+                            <h3 class="narrative-title">Translating to code</h3>
+                            <p class="narrative-desc">Your intent becomes executable logic. Clean, efficient code
+                                written in real-time as you describe what you need.</p>
+                        </div>
+                        <div class="narrative-block" data-scene="reasoning">
+                            <span class="narrative-number">03</span>
+                            <h3 class="narrative-title">Deep reasoning</h3>
+                            <p class="narrative-desc">Multi-step logical validation across secure pathways. Vanta breaks
+                                down complex problems into verifiable steps.</p>
+                        </div>
+                        <div class="narrative-block" data-scene="documents">
+                            <span class="narrative-number">04</span>
+                            <h3 class="narrative-title">Verifiable outputs</h3>
+                            <p class="narrative-desc">Generate polished documents, reports, and artifacts. Each output
+                                is traceable, accurate, and ready for production.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scroll Triggers (invisible markers) -->
+                <div class="scroll-trigger" data-trigger="conversation"></div>
+                <div class="scroll-trigger" data-trigger="code"></div>
+                <div class="scroll-trigger" data-trigger="reasoning"></div>
+                <div class="scroll-trigger" data-trigger="documents"></div>
+            </div>
+        </section>
+
+        <!-- HERO CODE BLOCK - The Dramatic Spike -->
+        <section class="hero-code-section" id="hero-code" data-scroll-phase="dominance">
+            <div class="hero-code-bg" id="hero-code-vanta-bg"></div>
+            <div class="hero-code-fog-back"></div>
+            <div class="hero-code-container">
+                <div class="hero-code-whisper whisper-top">intent becomes architecture</div>
+                <h2 class="hero-code-headline">
+                    <span class="headline-word hw-1">Your</span>
+                    <span class="headline-word hw-2">thoughts,</span>
+                    <span class="headline-word hw-3">executed.</span>
+                </h2>
+                <div class="hero-code-block" data-hero-tilt>
+                    <div class="code-block-glow"></div>
+                    <div class="code-block-rim"></div>
+                    <div class="code-block-terminal">
+                        <div class="terminal-header">
+                            <span class="terminal-dot"></span>
+                            <span class="terminal-dot"></span>
+                            <span class="terminal-dot"></span>
+                            <span class="terminal-title">vanta_core.py</span>
+                        </div>
+                        <div class="terminal-content">
+                            <div class="hero-code-line" data-line="1"><span class="code-keyword">class</span> <span
+                                    class="code-function">VantaEngine</span>:</div>
+                            <div class="hero-code-line" data-line="2"><span class="code-indent-1"><span
+                                        class="code-keyword">def</span> <span
+                                        class="code-function">__init__</span>(self):</span></div>
+                            <div class="hero-code-line" data-line="3"><span class="code-indent-2">self.mind = <span
+                                        class="code-function">DeepReasoner</span>()</span></div>
+                            <div class="hero-code-line" data-line="4"><span class="code-indent-2">self.voice = <span
+                                        class="code-function">NaturalSpeech</span>()</span></div>
+                            <div class="hero-code-line" data-line="5"><span class="code-indent-2">self.vision = <span
+                                        class="code-function">DocumentEye</span>()</span></div>
+                            <div class="hero-code-line" data-line="6"></div>
+                            <div class="hero-code-line" data-line="7"><span class="code-indent-1"><span
+                                        class="code-keyword">async def</span> <span
+                                        class="code-function">think</span>(self, intent):</span></div>
+                            <div class="hero-code-line" data-line="8"><span class="code-indent-2"><span
+                                        class="code-comment"># One interface. Clear thinking.</span></span></div>
+                            <div class="hero-code-line" data-line="9"><span class="code-indent-2">plan = <span
+                                        class="code-keyword">await</span> self.mind.<span
+                                        class="code-function">reason</span>(intent)</span></div>
+                            <div class="hero-code-line" data-line="10"><span class="code-indent-2"><span
+                                        class="code-keyword">return</span> self.<span
+                                        class="code-function">execute</span>(plan)</span></div>
+                            <div class="hero-code-line" data-line="11"><span class="code-cursor">|</span></div>
+                        </div>
+                    </div>
+                    <div class="code-block-shadow"></div>
+                </div>
+                <div class="hero-code-whisper whisper-bottom">11 lines. infinite capability.</div>
+            </div>
+            <div class="hero-code-fog-front"></div>
+        </section>
+
+        <!-- Capabilities Section -->
+        <section class="capabilities" id="capabilities" data-scroll-phase="calm">
+            <div class="container">
+                <div class="section-header" data-reveal-section>
+                    <span class="section-label" data-reveal data-delay="0">
+                        <span class="label-dot"></span>
+                        Capabilities
+                    </span>
+                    <h2 class="section-title" data-reveal data-delay="100">
+                        <span class="title-word">What</span>
+                        <span class="title-word">Vanta</span>
+                        <span class="title-word">Does</span>
+                    </h2>
+                    <p class="section-desc" data-reveal data-delay="200">A unified interface for the tasks that matter.
+                    </p>
+                </div>
+                <div class="capabilities-grid">
+                    <!-- Intelligent Conversation -->
+                    <article class="capability-card" data-animate data-magnetic>
+                        <div class="card-glow"></div>
+                        <div class="card-icon" data-icon-reveal>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                aria-hidden="true">
+                                <path
+                                    d="M12 2a9 9 0 0 1 9 9c0 3.074-1.676 5.75-4.5 7.313V21a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-2.687C4.676 16.75 3 14.074 3 11a9 9 0 0 1 9-9z" />
+                                <path d="M9 21v1a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1" />
+                                <circle cx="12" cy="11" r="3" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Intelligent Conversation</h3>
+                        <p class="card-desc">Natural, fast, human-like responses. Multiple thinking depths depending on
+                            task. Handles casual questions and complex reasoning.</p>
+                        <div class="card-shine"></div>
+                    </article>
+
+                    <!-- Code Assistance -->
+                    <article class="capability-card" data-animate data-magnetic>
+                        <div class="card-glow"></div>
+                        <div class="card-icon" data-icon-reveal>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                aria-hidden="true">
+                                <polyline points="16,18 22,12 16,6" />
+                                <polyline points="8,6 2,12 8,18" />
+                                <line x1="14" y1="4" x2="10" y2="20" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Code Assistance</h3>
+                        <p class="card-desc">Writes, explains, refactors real-world code. Debugging with clear
+                            explanations.
+                            Feels like a calm senior developer.</p>
+                        <div class="card-shine"></div>
+                    </article>
+
+                    <!-- Deep Reasoning -->
+                    <article class="capability-card" data-animate data-magnetic>
+                        <div class="card-glow"></div>
+                        <div class="card-icon" data-icon-reveal>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                aria-hidden="true">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                                <path d="M2 17l10 5 10-5" />
+                                <path d="M2 12l10 5 10-5" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Deep Reasoning Mode</h3>
+                        <p class="card-desc">Breaks down complex problems step by step. Handles logic-heavy,
+                            multi-layered
+                            questions. Shows summarized reasoning only.</p>
+                        <div class="card-shine"></div>
+                    </article>
+
+                    <!-- Voice Output -->
+                    <article class="capability-card" data-animate data-magnetic>
+                        <div class="card-glow"></div>
+                        <div class="card-icon" data-icon-reveal>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                aria-hidden="true">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                <line x1="12" y1="19" x2="12" y2="23" />
+                                <line x1="8" y1="23" x2="16" y2="23" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Voice Output (TTS)</h3>
+                        <p class="card-desc">Listen instead of read. Clean, natural speech. Optional per response.</p>
+                        <div class="card-shine"></div>
+                    </article>
+
+                    <!-- Document Understanding -->
+                    <article class="capability-card" data-animate data-magnetic>
+                        <div class="card-glow"></div>
+                        <div class="card-icon" data-icon-reveal>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14,2 14,8 20,8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <line x1="10" y1="9" x2="8" y2="9" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Document Understanding</h3>
+                        <p class="card-desc">Upload PDFs or images. Extracts and understands text. Summarizes and
+                            answers
+                            questions.</p>
+                        <div class="card-shine"></div>
+                    </article>
+
+                    <!-- Speed & Reliability -->
+                    <article class="capability-card" data-animate data-magnetic>
+                        <div class="card-glow"></div>
+                        <div class="card-icon" data-icon-reveal>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                aria-hidden="true">
+                                <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Speed & Reliability</h3>
+                        <p class="card-desc">Near real-time responses. Automatic fallback systems. Designed to stay
+                            available under load.</p>
+                        <div class="card-shine"></div>
+                    </article>
+
+                    <!-- Clean UI -->
+                    <article class="capability-card" data-animate data-magnetic>
+                        <div class="card-glow"></div>
+                        <div class="card-icon" data-icon-reveal>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                <line x1="3" y1="9" x2="21" y2="9" />
+                                <line x1="9" y1="21" x2="9" y2="9" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Clean, Dark UI</h3>
+                        <p class="card-desc">Minimal, distraction-free. Designed for long sessions. Professional
+                            internal-tool aesthetic.</p>
+                        <div class="card-shine"></div>
+                    </article>
+
+                    <!-- Privacy & Control -->
+                    <article class="capability-card" data-animate data-magnetic>
+                        <div class="card-glow"></div>
+                        <div class="card-icon" data-icon-reveal>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                aria-hidden="true">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                <circle cx="12" cy="16" r="1" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Privacy & Control</h3>
+                        <p class="card-desc">No long-term storage by default. Session-based context. User stays in
+                            control.
+                        </p>
+                        <div class="card-shine"></div>
+                    </article>
+
+                    <!-- Data Portability -->
+                    <article class="capability-card" data-animate data-magnetic>
+                        <div class="card-glow"></div>
+                        <div class="card-icon" data-icon-reveal>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                aria-hidden="true">
+                                <path d="M12 3v12" />
+                                <path d="M7 9l5 5 5-5" />
+                                <path d="M5 21h14" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Data Portability</h3>
+                        <p class="card-desc">Export conversations and data for portability. Choose formats and preserve
+                            context for import elsewhere.</p>
+                        <div class="card-shine"></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Specifications Section -->
+        <section class="specifications" id="specifications" data-scroll-phase="calm">
+            <div class="container">
+                <div class="section-header" data-reveal-section>
+                    <span class="section-label" data-reveal data-delay="0">
+                        <span class="label-dot"></span>
+                        Specifications
+                    </span>
+                    <h2 class="section-title" data-reveal data-delay="100">
+                        <span class="title-word">Under</span>
+                        <span class="title-word">the</span>
+                        <span class="title-word">Hood</span>
+                    </h2>
+                    <p class="section-desc" data-reveal data-delay="200">Technical details for those who want to know.
+                    </p>
+                </div>
+                <div class="specs-grid">
+                    <div class="spec-block" data-animate data-tilt>
+                        <div class="spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                                <line x1="8" y1="21" x2="16" y2="21" />
+                                <line x1="12" y1="17" x2="12" y2="21" />
+                            </svg>
+                        </div>
+                        <h3 class="spec-title">System Architecture</h3>
+                        <ul class="spec-list">
+                            <li>Web-based AI application</li>
+                            <li>Server-side API handling</li>
+                            <li>No client-side key exposure</li>
+                        </ul>
+                    </div>
+                    <div class="spec-block" data-animate data-tilt>
+                        <div class="spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg>
+                        </div>
+                        <h3 class="spec-title">Modes & Models</h3>
+                        <ul class="spec-list">
+                            <li>Chat Mode for general conversation</li>
+                            <li>Code Mode for development tasks</li>
+                            <li>DeepThink Mode for complex reasoning</li>
+                        </ul>
+                    </div>
+                    <div class="spec-block" data-animate data-tilt>
+                        <div class="spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                        </div>
+                        <h3 class="spec-title">Reliability</h3>
+                        <ul class="spec-list">
+                            <li>Multi-API fallback per mode</li>
+                            <li>Automatic retries on failure</li>
+                            <li>Graceful degradation</li>
+                        </ul>
+                    </div>
+                    <div class="spec-block" data-animate data-tilt>
+                        <div class="spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                                <path d="M2 17l10 5 10-5" />
+                                <path d="M2 12l10 5 10-5" />
+                            </svg>
+                        </div>
+                        <h3 class="spec-title">Reasoning Transparency</h3>
+                        <ul class="spec-list">
+                            <li>Internal reasoning selectively enabled</li>
+                            <li>User-facing summarized reasoning</li>
+                            <li>Clear step-by-step breakdowns</li>
+                        </ul>
+                    </div>
+                    <div class="spec-block" data-animate data-tilt>
+                        <div class="spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                            </svg>
+                        </div>
+                        <h3 class="spec-title">Document Processing</h3>
+                        <ul class="spec-list">
+                            <li>PDF text extraction</li>
+                            <li>OCR fallback for images</li>
+                            <li>Server-side processing</li>
+                        </ul>
+                    </div>
+                    <div class="spec-block" data-animate data-tilt>
+                        <div class="spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                            </svg>
+                        </div>
+                        <h3 class="spec-title">Voice System</h3>
+                        <ul class="spec-list">
+                            <li>Low-latency TTS</li>
+                            <li>On-demand audio generation</li>
+                            <li>Optional per response</li>
+                        </ul>
+                    </div>
+                    <div class="spec-block" data-animate data-tilt>
+                        <div class="spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>
+                        </div>
+                        <h3 class="spec-title">Performance</h3>
+                        <ul class="spec-list">
+                            <li>Streaming responses</li>
+                            <li>Low-latency interaction</li>
+                            <li>Optimized for real-time use</li>
+                        </ul>
+                    </div>
+                    <div class="spec-block" data-animate data-tilt>
+                        <div class="spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <h3 class="spec-title">Security & Privacy</h3>
+                        <ul class="spec-list">
+                            <li>No persistent profiling</li>
+                            <li>Temporary session context</li>
+                            <li>Secure upload handling</li>
+                        </ul>
+                    </div>
+                    <div class="spec-block" data-animate data-tilt>
+                        <div class="spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                                <line x1="2" y1="20" x2="22" y2="20" />
+                            </svg>
+                        </div>
+                        <h3 class="spec-title">Hosting & Deployment</h3>
+                        <ul class="spec-list">
+                            <li>Lightweight stack</li>
+                            <li>Shared-hosting compatible</li>
+                            <li>No GPU dependency</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq" id="faq" data-scroll-phase="calm">
+            <div class="container">
+                <div class="section-header" data-reveal-section>
+                    <span class="section-label" data-reveal data-delay="0">
+                        <span class="label-dot"></span>
+                        FAQ
+                    </span>
+                    <h2 class="section-title" data-reveal data-delay="100">
+                        <span class="title-word">Common</span>
+                        <span class="title-word">Questions</span>
+                    </h2>
+                </div>
+                <div class="faq-list">
+                    <details class="faq-item" data-animate>
+                        <summary class="faq-question">
+                            <span class="faq-text">What is Vanta?</span>
+                            <span class="faq-icon" aria-hidden="true">
+                                <span class="icon-line"></span>
+                                <span class="icon-line"></span>
+                            </span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Vanta is a unified AI interface that handles conversation, code assistance, deep
+                                reasoning,
+                                document understanding, and voice output. It replaces scattered tools with one coherent
+                                system designed for focused, productive work.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item" data-animate>
+                        <summary class="faq-question">
+                            <span class="faq-text">Who is Vanta for?</span>
+                            <span class="faq-icon" aria-hidden="true">
+                                <span class="icon-line"></span>
+                                <span class="icon-line"></span>
+                            </span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Vanta is built for developers, researchers, writers, and professionals who need a
+                                reliable AI
+                                assistant for daily tasks. If you work with code, documents, or complex problems, Vanta
+                                is
+                                designed for you.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item" data-animate>
+                        <summary class="faq-question">
+                            <span class="faq-text">How does privacy work?</span>
+                            <span class="faq-icon" aria-hidden="true">
+                                <span class="icon-line"></span>
+                                <span class="icon-line"></span>
+                            </span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Vanta uses session-based context with no long-term storage by default. Your conversations
+                                and
+                                uploads are processed temporarily and not retained for profiling. You stay in control of
+                                your data.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item" data-animate>
+                        <summary class="faq-question">
+                            <span class="faq-text">Is Vanta reliable?</span>
+                            <span class="faq-icon" aria-hidden="true">
+                                <span class="icon-line"></span>
+                                <span class="icon-line"></span>
+                            </span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Yes. Vanta is built with multi-API fallback systems, automatic retries, and graceful
+                                degradation. It's designed to stay available under load and handle failures without
+                                disrupting your work.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item" data-animate>
+                        <summary class="faq-question">
+                            <span class="faq-text">What can Vanta do?</span>
+                            <span class="faq-icon" aria-hidden="true">
+                                <span class="icon-line"></span>
+                                <span class="icon-line"></span>
+                            </span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Vanta handles general conversation, code writing and debugging, complex multi-step
+                                reasoning,
+                                PDF and image understanding, and text-to-speech output. It adapts its thinking depth
+                                based
+                                on the task at hand.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item" data-animate>
+                        <summary class="faq-question">
+                            <span class="faq-text">How do I get started?</span>
+                            <span class="faq-icon" aria-hidden="true">
+                                <span class="icon-line"></span>
+                                <span class="icon-line"></span>
+                            </span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Click the Login button to access Vanta. Once inside, you can start a conversation, upload
+                                documents, or switch between modes depending on your task. No complex setup required.
+                            </p>
+                        </div>
+                    </details>
+                    <details class="faq-item" data-animate>
+                        <summary class="faq-question">
+                            <span class="faq-text">Is there a cost?</span>
+                            <span class="faq-icon" aria-hidden="true">
+                                <span class="icon-line"></span>
+                                <span class="icon-line"></span>
+                            </span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Pricing details are coming soon. Stay tuned for updates on access tiers and availability.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content" data-reveal-section>
+                    <div class="footer-brand">
+                        <span class="logo-text" data-footer-logo>VANTA</span>
+                        <p class="footer-tagline">One interface. Clear thinking.</p>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#capabilities" class="footer-link magnetic" data-hover-text>
+                            <span class="link-text">Capabilities</span>
+                            <span class="link-underline"></span>
+                        </a>
+                        <a href="#specifications" class="footer-link magnetic" data-hover-text>
+                            <span class="link-text">Specifications</span>
+                            <span class="link-underline"></span>
+                        </a>
+                        <a href="#faq" class="footer-link magnetic" data-hover-text>
+                            <span class="link-text">FAQ</span>
+                            <span class="link-underline"></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-bottom" data-reveal-section data-delay="100">
+                    <p>&copy; 2026 Vanta. All rights reserved.</p>
+                    <p class="hps-labs">Made by <span class="hps-brand">HPS Labs</span></p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="landing_script.js"></script>
+</body>
+
+</html>

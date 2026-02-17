@@ -1,0 +1,31 @@
+# Vanta Experience - Git Ignore
+
+# Bloat & Extra stuff
+bloat/
+plans/
+Synthetic_Dataset_Generation/
+synthetic_data.csv
+training.txt
+training2.txt
+archive.zip
+*.log
+
+# Sensitive Data
+config/api_keys.php
+config/credentials.php
+groq_keys.php
+groq_keys.example.php
+.env
+
+# User Data & Conversations
+data/users/
+data/threads/
+
+# System Files
+.system_generated/
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+vendor/

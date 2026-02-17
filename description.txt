@@ -1,0 +1,1 @@
+Vanta v2.3: An elite, multi-mode AI intelligence platform engineered by HPS Labs. Features cinematic aesthetics, agentic search pipelines, vision/document analysis, and thread-based knowledge caching. Powered by Groq, Llama 3.1/3.2, and Moonshot AI.

@@ -1,0 +1,295 @@
+/* ================================================
+   VANTA V2 - Optimized Fog Animation System
+   CSS-based fog that replaces VANTA FOG WebGL
+   Performance-optimized for smooth 60fps
+   ================================================ */
+
+/* ================================================
+   VANTA V2 - Optimized Fog Animation System
+   CSS-based fog that replaces VANTA FOG WebGL
+   Performance-optimized for smooth 60fps
+   ================================================ */
+
+/* Fog Container - Fixed positioning for background */
+.fog-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background: #0a0a0a;
+}
+
+/* Base Fog Layer */
+.fog-layer {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 300%;
+    height: 100%;
+    background-repeat: repeat-x;
+    opacity: 0;
+    animation: fogCycle 20s ease-in-out infinite;
+}
+
+/* Fog Layer 1 - Slow, large fog */
+.fog-layer-1 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015' numOctaves='3' seed='5'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.6'/%3E%3C/svg%3E");
+    background-size: 800px 100%;
+    animation-delay: 0s;
+    animation-duration: 20s;
+    transform: translateY(10%);
+}
+
+/* Fog Layer 2 - Medium speed */
+.fog-layer-2 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='3' seed='10'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+    background-size: 600px 100%;
+    animation-delay: -7s;
+    animation-duration: 20s;
+    transform: translateY(-5%);
+}
+
+/* Fog Layer 3 - Fast, small fog details */
+.fog-layer-3 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03' numOctaves='2' seed='15'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+    background-size: 400px 100%;
+    animation-delay: -13s;
+    animation-duration: 20s;
+    transform: translateY(15%);
+}
+
+/* Fog Color Tint Overlay */
+.fog-tint {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            rgba(212, 165, 116, 0.03) 0%,
+            rgba(212, 165, 116, 0.06) 50%,
+            rgba(10, 10, 10, 0.1) 100%);
+    pointer-events: none;
+    animation: fogTintPulse 20s ease-in-out infinite;
+}
+
+/* Main Fog Cycle Animation */
+/* 0-10%: No fog (fade in)
+   10-40%: Fog at peak (slowly building)
+   40-60%: Fog at full (peak)
+   60-90%: Fog fading out
+   90-100%: No fog (ready for next loop) */
+@keyframes fogCycle {
+    0% {
+        opacity: 0;
+        transform: translateX(0) translateY(10%);
+    }
+
+    10% {
+        opacity: 0.3;
+    }
+
+    25% {
+        opacity: 0.6;
+    }
+
+    40% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    65% {
+        opacity: 0.5;
+    }
+
+    80% {
+        opacity: 0.2;
+    }
+
+    90% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-100%) translateY(10%);
+    }
+}
+
+/* Fog Layer 1 specific - Extra slow drift */
+.fog-layer-1 {
+    animation: fogCycle1 20s ease-in-out infinite;
+}
+
+@keyframes fogCycle1 {
+    0% {
+        opacity: 0;
+        transform: translateX(0) translateY(5%);
+    }
+
+    15% {
+        opacity: 0.25;
+    }
+
+    35% {
+        opacity: 0.5;
+    }
+
+    55% {
+        opacity: 0.6;
+    }
+
+    70% {
+        opacity: 0.4;
+    }
+
+    85% {
+        opacity: 0.1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-100%) translateY(5%);
+    }
+}
+
+/* Fog Layer 2 specific - Medium drift */
+.fog-layer-2 {
+    animation: fogCycle2 20s ease-in-out infinite;
+}
+
+@keyframes fogCycle2 {
+    0% {
+        opacity: 0;
+        transform: translateX(0) translateY(-5%);
+    }
+
+    10% {
+        opacity: 0.35;
+    }
+
+    30% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 0.65;
+    }
+
+    65% {
+        opacity: 0.45;
+    }
+
+    80% {
+        opacity: 0.15;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-150%) translateY(-5%);
+    }
+}
+
+/* Fog Layer 3 specific - Fast drift */
+.fog-layer-3 {
+    animation: fogCycle3 20s ease-in-out infinite;
+}
+
+@keyframes fogCycle3 {
+    0% {
+        opacity: 0;
+        transform: translateX(0) translateY(10%);
+    }
+
+    12% {
+        opacity: 0.2;
+    }
+
+    28% {
+        opacity: 0.4;
+    }
+
+    48% {
+        opacity: 0.5;
+    }
+
+    62% {
+        opacity: 0.35;
+    }
+
+    78% {
+        opacity: 0.1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-200%) translateY(10%);
+    }
+}
+
+/* Tint pulse animation */
+@keyframes fogTintPulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    25% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 0.85;
+    }
+
+    75% {
+        opacity: 0.7;
+    }
+}
+
+/* Optional: Mouse parallax effect */
+.fog-container.parallax-enabled .fog-layer {
+    transition: transform 0.3s ease-out;
+}
+
+/* Performance: Reduce animation on low-power devices */
+@media (prefers-reduced-motion: reduce) {
+    .fog-layer {
+        animation-duration: 40s;
+    }
+
+    .fog-tint {
+        animation-duration: 40s;
+    }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .fog-layer {
+        background-size: 300px 100%;
+    }
+
+    .fog-layer-3 {
+        display: none;
+        /* Disable smallest layer on mobile for performance */
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .fog-layer {
+        opacity: 0.3 !important;
+    }
+
+    .fog-tint {
+        opacity: 0.3 !important;
+    }
+}
